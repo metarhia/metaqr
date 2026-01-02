@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -9,8 +9,8 @@
         box-sizing: border-box;
       }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          sans-serif;
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         max-width: 800px;
         margin: 0 auto;
         padding: 20px;
@@ -36,7 +36,7 @@
         font-weight: 500;
         color: #555;
       }
-      input[type="text"],
+      input[type='text'],
       select {
         width: 100%;
         padding: 10px;
@@ -106,7 +106,7 @@
       .color-inputs .form-group {
         flex: 1;
       }
-      input[type="color"] {
+      input[type='color'] {
         width: 100%;
         height: 40px;
         border: 1px solid #ddd;
@@ -193,23 +193,21 @@
     </div>
 
     <script type="module">
-      import { encode } from "/src/index.js";
-      import { renderToSVG } from "/src/renderers/SVGRenderer.js";
-      import { renderToCanvas } from "/src/renderers/CanvasRenderer.js";
+      import { encode, renderToSVG, renderToCanvas } from '/metaqr.mjs';
 
       let currentResult = null;
       let currentSVG = null;
 
       window.generateQR = function () {
-        const content = document.getElementById("content").value;
-        const eccLevel = document.getElementById("eccLevel").value;
+        const content = document.getElementById('content').value;
+        const eccLevel = document.getElementById('eccLevel').value;
         const moduleSize =
-          parseInt(document.getElementById("moduleSize").value) || 8;
-        const darkColor = document.getElementById("darkColor").value;
-        const lightColor = document.getElementById("lightColor").value;
-        const errorDiv = document.getElementById("error");
+          parseInt(document.getElementById('moduleSize').value) || 8;
+        const darkColor = document.getElementById('darkColor').value;
+        const lightColor = document.getElementById('lightColor').value;
+        const errorDiv = document.getElementById('error');
 
-        errorDiv.innerHTML = "";
+        errorDiv.innerHTML = '';
 
         if (!content.trim()) {
           errorDiv.innerHTML =
@@ -226,17 +224,15 @@
 
           // SVG
           currentSVG = renderToSVG(bitmap, renderOptions);
-          document.getElementById("svgOutput").innerHTML = currentSVG;
-          document.getElementById(
-            "svgInfo"
-          ).textContent = `Version: ${currentResult.version} | Size: ${currentResult.size}×${currentResult.size} | Mask: ${currentResult.mask}`;
+          document.getElementById('svgOutput').innerHTML = currentSVG;
+          document.getElementById('svgInfo').textContent =
+            `Version: ${currentResult.version} | Size: ${currentResult.size}×${currentResult.size} | Mask: ${currentResult.mask}`;
 
           // Canvas
-          const canvas = document.getElementById("qrCanvas");
+          const canvas = document.getElementById('qrCanvas');
           renderToCanvas(bitmap, canvas, renderOptions);
-          document.getElementById(
-            "canvasInfo"
-          ).textContent = `Canvas size: ${canvas.width}×${canvas.height}px`;
+          document.getElementById('canvasInfo').textContent =
+            `Canvas size: ${canvas.width}×${canvas.height}px`;
         } catch (e) {
           errorDiv.innerHTML = `<div class="error">Error: ${e.message}</div>`;
           console.error(e);
@@ -245,27 +241,27 @@
 
       window.downloadSVG = function () {
         if (!currentSVG) {
-          alert("Generate a QR code first");
+          alert('Generate a QR code first');
           return;
         }
-        const blob = new Blob([currentSVG], { type: "image/svg+xml" });
+        const blob = new Blob([currentSVG], { type: 'image/svg+xml' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
+        const a = document.createElement('a');
         a.href = url;
-        a.download = "qrcode.svg";
+        a.download = 'qrcode.svg';
         a.click();
         URL.revokeObjectURL(url);
       };
 
       window.downloadPNG = function () {
-        const canvas = document.getElementById("qrCanvas");
+        const canvas = document.getElementById('qrCanvas');
         if (!canvas.width) {
-          alert("Generate a QR code first");
+          alert('Generate a QR code first');
           return;
         }
-        const a = document.createElement("a");
-        a.href = canvas.toDataURL("image/png");
-        a.download = "qrcode.png";
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'qrcode.png';
         a.click();
       };
 

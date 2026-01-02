@@ -2,7 +2,7 @@
  * QR Code Renderers - TypeScript Declarations
  */
 
-import type { QREncodeResult } from "../index.js";
+import type { QREncodeResult } from '../../metaqr.js';
 
 export interface SVGRenderOptions {
   /** Size of each module in pixels (default: 10) */
@@ -31,7 +31,7 @@ export interface CanvasRenderOptions {
  */
 export function renderToSVG(
   bitmap: boolean[][],
-  options?: SVGRenderOptions
+  options?: SVGRenderOptions,
 ): string;
 
 /**
@@ -39,7 +39,7 @@ export function renderToSVG(
  */
 export function renderToSVGDataURL(
   bitmap: boolean[][],
-  options?: SVGRenderOptions
+  options?: SVGRenderOptions,
 ): string;
 
 /**
@@ -47,7 +47,7 @@ export function renderToSVGDataURL(
  */
 export function renderResultToSVG(
   result: QREncodeResult,
-  options?: SVGRenderOptions
+  options?: SVGRenderOptions,
 ): string;
 
 // ============ Canvas Renderer ============
@@ -58,7 +58,7 @@ export function renderResultToSVG(
 export function renderToCanvas(
   bitmap: boolean[][],
   canvas: HTMLCanvasElement,
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): void;
 
 /**
@@ -66,7 +66,7 @@ export function renderToCanvas(
  */
 export function createCanvas(
   bitmap: boolean[][],
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): HTMLCanvasElement;
 
 /**
@@ -74,7 +74,7 @@ export function createCanvas(
  */
 export function renderToDataURL(
   bitmap: boolean[][],
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): string;
 
 /**
@@ -83,5 +83,5 @@ export function renderToDataURL(
 export function renderResultToCanvas(
   result: QREncodeResult,
   canvas: HTMLCanvasElement,
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): void;

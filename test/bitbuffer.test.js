@@ -1,21 +1,23 @@
+'use strict';
+
 /**
  * BitBuffer tests using Node.js test runner
  */
 
-import assert from "node:assert";
-import { describe, it } from "node:test";
-import { BitBuffer } from "../src/BitBuffer.js";
+const assert = require('node:assert');
+const { describe, it } = require('node:test');
+const { BitBuffer } = require('../lib/BitBuffer.js');
 
-describe("BitBuffer", () => {
-  describe("constructor", () => {
-    it("should create empty buffer", () => {
+describe('BitBuffer', () => {
+  describe('constructor', () => {
+    it('should create empty buffer', () => {
       const buf = new BitBuffer();
       assert.strictEqual(buf.length, 0);
     });
   });
 
-  describe("appendBit()", () => {
-    it("should append single bits", () => {
+  describe('appendBit()', () => {
+    it('should append single bits', () => {
       const buf = new BitBuffer();
       buf.appendBit(true);
       buf.appendBit(false);
@@ -28,8 +30,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("appendByte()", () => {
-    it("should append full byte", () => {
+  describe('appendByte()', () => {
+    it('should append full byte', () => {
       const buf = new BitBuffer();
       buf.appendByte(0b10110011, 8);
 
@@ -44,7 +46,7 @@ describe("BitBuffer", () => {
       assert.strictEqual(buf.at(7), true); // LSB
     });
 
-    it("should append partial byte", () => {
+    it('should append partial byte', () => {
       const buf = new BitBuffer();
       buf.appendByte(0b101, 3);
 
@@ -55,8 +57,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("appendNumber()", () => {
-    it("should append number with specified bits", () => {
+  describe('appendNumber()', () => {
+    it('should append number with specified bits', () => {
       const buf = new BitBuffer();
       buf.appendNumber(5, 4); // 0101 in 4 bits
 
@@ -67,7 +69,7 @@ describe("BitBuffer", () => {
       assert.strictEqual(buf.at(3), true);
     });
 
-    it("should handle large numbers", () => {
+    it('should handle large numbers', () => {
       const buf = new BitBuffer();
       buf.appendNumber(1000, 10);
 
@@ -75,8 +77,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("appendNumBits()", () => {
-    it("should append multiple same bits", () => {
+  describe('appendNumBits()', () => {
+    it('should append multiple same bits', () => {
       const buf = new BitBuffer();
       buf.appendNumBits(5, true);
 
@@ -86,7 +88,7 @@ describe("BitBuffer", () => {
       }
     });
 
-    it("should append zeros", () => {
+    it('should append zeros', () => {
       const buf = new BitBuffer();
       buf.appendNumBits(3, false);
 
@@ -97,8 +99,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("appendBytes()", () => {
-    it("should append Uint8Array", () => {
+  describe('appendBytes()', () => {
+    it('should append Uint8Array', () => {
       const buf = new BitBuffer();
       buf.appendBytes(new Uint8Array([0xff, 0x00]));
 
@@ -114,8 +116,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("byteAt()", () => {
-    it("should read byte at bit offset", () => {
+  describe('byteAt()', () => {
+    it('should read byte at bit offset', () => {
       const buf = new BitBuffer();
       buf.appendByte(0xab, 8);
       buf.appendByte(0xcd, 8);
@@ -125,8 +127,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("toBytes()", () => {
-    it("should convert to Uint8Array", () => {
+  describe('toBytes()', () => {
+    it('should convert to Uint8Array', () => {
       const buf = new BitBuffer();
       buf.appendByte(0x12, 8);
       buf.appendByte(0x34, 8);
@@ -138,7 +140,7 @@ describe("BitBuffer", () => {
       assert.strictEqual(bytes[1], 0x34);
     });
 
-    it("should only return complete bytes", () => {
+    it('should only return complete bytes', () => {
       const buf = new BitBuffer();
       buf.appendByte(0xff, 8);
       buf.appendByte(0b1010, 4); // Only 4 bits - incomplete byte
@@ -148,7 +150,7 @@ describe("BitBuffer", () => {
       assert.strictEqual(bytes[0], 0xff);
     });
 
-    it("should use toAllBytes for partial bytes", () => {
+    it('should use toAllBytes for partial bytes', () => {
       const buf = new BitBuffer();
       buf.appendByte(0b1010, 4); // Only 4 bits
 
@@ -158,8 +160,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("clone()", () => {
-    it("should create independent copy", () => {
+  describe('clone()', () => {
+    it('should create independent copy', () => {
       const buf = new BitBuffer();
       buf.appendByte(0xff, 8);
 
@@ -173,8 +175,8 @@ describe("BitBuffer", () => {
     });
   });
 
-  describe("at() bounds", () => {
-    it("should throw RangeError for out of bounds", () => {
+  describe('at() bounds', () => {
+    it('should throw RangeError for out of bounds', () => {
       const buf = new BitBuffer();
       buf.appendBit(true);
 

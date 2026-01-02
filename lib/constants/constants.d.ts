@@ -32,9 +32,9 @@ export interface CharCountBits {
 }
 
 export const CHAR_COUNT_BITS: {
-  "1-9": CharCountBits;
-  "10-26": CharCountBits;
-  "27-40": CharCountBits;
+  '1-9': CharCountBits;
+  '10-26': CharCountBits;
+  '27-40': CharCountBits;
 };
 
 export const ALPHANUMERIC_VALUES: Readonly<Record<string, number>>;
@@ -84,18 +84,18 @@ export const VERSION_INFO: readonly number[];
 
 export function getVersion(
   version: number,
-  ecLevel: ECC_LEVEL
+  ecLevel: ECC_LEVEL,
 ): VersionConfig | undefined;
 
 export function chooseVersion(
   ecLevel: ECC_LEVEL,
   numDataBits: number,
   minVersion?: number,
-  maxVersion?: number
+  maxVersion?: number,
 ): VersionConfig | undefined;
 
 export function getDataCapacity(config: VersionConfig): number;
 
-export function getEncoderType(version: number): "1-9" | "10-26" | "27-40";
+export function getEncoderType(version: number): '1-9' | '10-26' | '27-40';
 
 export function getSymbolSize(version: number): number;

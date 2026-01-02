@@ -23,7 +23,7 @@ export { ECC_LEVEL as ErrorCorrectionLevel };
 
 export interface EncodeOptions {
   /** Error correction level: 'L', 'M', 'Q', or 'H' (default: 'M') */
-  errorCorrection?: "L" | "M" | "Q" | "H";
+  errorCorrection?: 'L' | 'M' | 'Q' | 'H';
   /** Force specific version 1-40 (default: auto) */
   version?: number | null;
   /** Include quiet zone border (default: true) */
@@ -57,7 +57,7 @@ export class QREncodeResult {
  */
 export function encode(
   content: string,
-  options?: EncodeOptions
+  options?: EncodeOptions,
 ): QREncodeResult;
 
 /**
@@ -65,13 +65,8 @@ export function encode(
  */
 export function encodeText(
   text: string,
-  eccLevel?: "L" | "M" | "Q" | "H"
+  eccLevel?: 'L' | 'M' | 'Q' | 'H',
 ): QREncodeResult;
-
-/**
- * Quick encode function - generates QR code with default settings.
- */
-export function qrcode(text: string): QREncodeResult;
 
 // ============ Core Classes ============
 
@@ -131,7 +126,7 @@ export function buildMatrix(
   eccLevel: ECC_LEVEL,
   mask: number,
   data: BitBuffer,
-  includeQuietZone?: boolean
+  includeQuietZone?: boolean,
 ): QRMatrix;
 
 /**
@@ -141,7 +136,7 @@ export function findBestMask(
   version: number,
   eccLevel: ECC_LEVEL,
   data: BitBuffer,
-  includeQuietZone?: boolean
+  includeQuietZone?: boolean,
 ): { mask: number; matrix: QRMatrix };
 
 // ============ GF256 Arithmetic ============
@@ -176,7 +171,7 @@ export function rsEncode(data: GFPoly, numECBytes: number): GFPoly;
  */
 export function rsEncodeBytes(
   dataBytes: Uint8Array,
-  numECBytes: number
+  numECBytes: number,
 ): Uint8Array;
 
 // ============ Renderers ============
@@ -206,7 +201,7 @@ export interface CanvasRenderOptions {
  */
 export function renderToSVG(
   bitmap: boolean[][],
-  options?: SVGRenderOptions
+  options?: SVGRenderOptions,
 ): string;
 
 /**
@@ -214,7 +209,7 @@ export function renderToSVG(
  */
 export function renderToSVGDataURL(
   bitmap: boolean[][],
-  options?: SVGRenderOptions
+  options?: SVGRenderOptions,
 ): string;
 
 /**
@@ -222,7 +217,7 @@ export function renderToSVGDataURL(
  */
 export function renderResultToSVG(
   result: QREncodeResult,
-  options?: SVGRenderOptions
+  options?: SVGRenderOptions,
 ): string;
 
 /**
@@ -231,7 +226,7 @@ export function renderResultToSVG(
 export function renderToCanvas(
   bitmap: boolean[][],
   canvas: HTMLCanvasElement,
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): void;
 
 /**
@@ -239,7 +234,7 @@ export function renderToCanvas(
  */
 export function createCanvas(
   bitmap: boolean[][],
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): HTMLCanvasElement;
 
 /**
@@ -247,7 +242,7 @@ export function createCanvas(
  */
 export function renderToDataURL(
   bitmap: boolean[][],
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): string;
 
 /**
@@ -256,7 +251,7 @@ export function renderToDataURL(
 export function renderResultToCanvas(
   result: QREncodeResult,
   canvas: HTMLCanvasElement,
-  options?: CanvasRenderOptions
+  options?: CanvasRenderOptions,
 ): void;
 
 // ============ Constants Exports ============
@@ -272,14 +267,14 @@ export const VERSIONS: VersionConfig[];
 
 export function getVersion(
   version: number,
-  ecLevel: ECC_LEVEL
+  ecLevel: ECC_LEVEL,
 ): VersionConfig | undefined;
 
 export function chooseVersion(
   ecLevel: ECC_LEVEL,
   numDataBits: number,
   minVersion?: number,
-  maxVersion?: number
+  maxVersion?: number,
 ): VersionConfig | undefined;
 
 export function getSymbolSize(version: number): number;
