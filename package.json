@@ -1,0 +1,38 @@
+{
+  "name": "qrcode-js",
+  "version": "1.0.0",
+  "description": "QR Code encoder library - JavaScript port of go-qrcode",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./constants": {
+      "types": "./src/constants/index.d.ts",
+      "default": "./src/constants/index.js"
+    },
+    "./renderers": {
+      "types": "./src/renderers/index.d.ts",
+      "default": "./src/renderers/index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js",
+    "linkexamples": "ln -s ../src/ examples/"
+  },
+  "keywords": [
+    "qrcode",
+    "qr",
+    "barcode",
+    "encoder"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
