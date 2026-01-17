@@ -1,0 +1,19 @@
+{
+  "order": [
+    "primitives/bitbuffer.js",
+    "primitives/matrix.js",
+    "primitives/gf256.js",
+    "spec.js",
+    "modes/mode.js",
+    "modes/byte.encoder.js",
+    "matrix/pattern.placer.js",
+    "matrix/data.placer.js",
+    "matrix/mask.applier.js",
+    "matrix/builder.js",
+    "render/render-options.js",
+    "render/canvas.renderer.js",
+    "render/svg.renderer.js",
+    "encoder.js"
+  ]
+}
+

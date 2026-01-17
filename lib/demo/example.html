@@ -178,7 +178,7 @@
     </div>
 
     <script type="module">
-      import * as MetaQR from './metaqr.js';
+      import { Encoder, renderToCanvas, renderToSvg } from '../../metaqr.mjs';
 
       window.generateQR = function () {
         const text = document.getElementById('textInput').value;
