@@ -1,0 +1,14 @@
+{
+  "order": [
+    "constants/modes.js",
+    "constants/patterns.js",
+    "constants/versions.js",
+    "GF256.js",
+    "ReedSolomon.js",
+    "QRMatrix.js",
+    "BitBuffer.js",
+    "QREncoder.js",
+    "renderers/SVGRenderer.js",
+    "renderers/CanvasRenderer.js"
+  ]
+}
