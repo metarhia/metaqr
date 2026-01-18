@@ -3,7 +3,6 @@
     "constants/modes.js",
     "constants/patterns.js",
     "constants/versions.js",
-    "constants/gf256-tables.js",
     "GF256.js",
     "ReedSolomon.js",
     "QRMatrix.js",
