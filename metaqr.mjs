@@ -104,6 +104,8 @@ class Matrix {
     return (
       typeof x === 'number' &&
       typeof y === 'number' &&
+      Number.isFinite(x) &&
+      Number.isFinite(y) &&
       Number.isInteger(x) &&
       Number.isInteger(y) &&
       x >= 0 &&
@@ -316,7 +318,7 @@ const VERSIONS = [
   {
     version: 6,
     size: 41,
-    totalCodewords: 172,
+    totalCodewords: 308,
     ecc: {
       L: { dataCodewords: 136, eccCodewords: 18, blocks: 2 },
       M: { dataCodewords: 108, eccCodewords: 16, blocks: 4 },
@@ -333,7 +335,7 @@ const VERSIONS = [
   {
     version: 7,
     size: 45,
-    totalCodewords: 196,
+    totalCodewords: 352,
     ecc: {
       L: { dataCodewords: 156, eccCodewords: 20, blocks: 2 },
       M: { dataCodewords: 124, eccCodewords: 18, blocks: 4 },
@@ -350,7 +352,7 @@ const VERSIONS = [
   {
     version: 8,
     size: 49,
-    totalCodewords: 242,
+    totalCodewords: 436,
     ecc: {
       L: { dataCodewords: 194, eccCodewords: 24, blocks: 2 },
       M: { dataCodewords: 154, eccCodewords: 22, blocks: 4 },
@@ -367,7 +369,7 @@ const VERSIONS = [
   {
     version: 9,
     size: 53,
-    totalCodewords: 292,
+    totalCodewords: 524,
     ecc: {
       L: { dataCodewords: 232, eccCodewords: 30, blocks: 2 },
       M: { dataCodewords: 182, eccCodewords: 22, blocks: 3 },
@@ -384,7 +386,7 @@ const VERSIONS = [
   {
     version: 10,
     size: 57,
-    totalCodewords: 346,
+    totalCodewords: 584,
     ecc: {
       L: { dataCodewords: 274, eccCodewords: 18, blocks: 2 },
       M: { dataCodewords: 216, eccCodewords: 26, blocks: 4 },
@@ -937,7 +939,7 @@ function zigzagPlacement(matrix, codewords, version) {
           (isFunctionalPattern(result, nextX, nextY) ||
             isInAlignmentPatternArea(result, nextX, nextY, version)))
       ) {
-        nextX = x - 1;
+        nextX = x - 2;
         nextGoingUp = false;
         if (nextX === 6) {
           nextX--;
@@ -982,10 +984,6 @@ export {
 };
 
 // matrix/mask.applier.js
-
-// Works
-
-// Breaks
 
 function applyMask(matrix, maskPattern, version) {
   const maskFunction = Spec.getMaskFunction(maskPattern);
@@ -1083,20 +1081,22 @@ function calculatePenaltyRule3(matrix) {
   const size = matrix.size;
   let penalty = 0;
 
-  const pattern1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
-  const pattern2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+  // Pattern: 1:1:3:1:1:1:3:1:1 (dark:light:dark-dark-dark:light:dark:light:dark-dark-dark:light:dark)
+  // Binary: 1,0,1,1,1,0,1,0,1,1,1,0,1
+  const pattern1 = [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1];
+  const pattern2 = [1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1]; // Reversed is the same
 
   for (let y = 0; y < size; y++) {
-    for (let x = 0; x <= size - 11; x++) {
+    for (let x = 0; x <= size - 13; x++) {
       let matchesPattern1 = true;
       let matchesPattern2 = true;
 
-      for (let i = 0; i < 11; i++) {
+      for (let i = 0; i < 13; i++) {
         const value = matrix.get(x + i, y);
         if (value !== pattern1[i]) {
           matchesPattern1 = false;
         }
-        if (value !== pattern2[i]) {
+        if (value !== pattern2[12 - i]) {
           matchesPattern2 = false;
         }
         if (!matchesPattern1 && !matchesPattern2) {
@@ -1111,16 +1111,16 @@ function calculatePenaltyRule3(matrix) {
   }
 
   for (let x = 0; x < size; x++) {
-    for (let y = 0; y <= size - 11; y++) {
+    for (let y = 0; y <= size - 13; y++) {
       let matchesPattern1 = true;
       let matchesPattern2 = true;
 
-      for (let i = 0; i < 11; i++) {
+      for (let i = 0; i < 13; i++) {
         const value = matrix.get(x, y + i);
         if (value !== pattern1[i]) {
           matchesPattern1 = false;
         }
-        if (value !== pattern2[i]) {
+        if (value !== pattern2[12 - i]) {
           matchesPattern2 = false;
         }
         if (!matchesPattern1 && !matchesPattern2) {
@@ -1215,11 +1215,17 @@ class MatrixBuilder {
     ) {
       throw new Error('dataCodewords must be an array or Uint8Array');
     }
+    if (dataCodewords.length === 0) {
+      throw new Error('dataCodewords must not be empty');
+    }
     if (
       !eccCodewords ||
       (!Array.isArray(eccCodewords) && !(eccCodewords instanceof Uint8Array))
     ) {
       throw new Error('eccCodewords must be an array or Uint8Array');
+    }
+    if (eccCodewords.length === 0) {
+      throw new Error('eccCodewords must not be empty');
     }
 
     const size = Spec.getMatrixSize(version);
@@ -1231,13 +1237,16 @@ class MatrixBuilder {
 
     matrix = zigzagPlacement(matrix, allCodewords, version);
 
-    const { matrix: maskedMatrix, maskPattern } = selectBestMask(matrix, version);
+    const { matrix: maskedMatrix, maskPattern } = selectBestMask(
+      matrix,
+      version,
+    );
 
     const finalMatrix = placeFormatInfo(maskedMatrix, eccLevel, maskPattern);
 
     return {
       matrix: finalMatrix,
-      maskPattern: maskPattern,
+      maskPattern,
     };
   }
 }
@@ -1367,6 +1376,10 @@ class Encoder {
       selectedVersion = this.selectVersion(bytes.length, eccLevel, mode);
     }
 
+    if (selectedVersion < 1 || selectedVersion > 40) {
+      throw new Error(`Version ${selectedVersion} not supported`);
+    }
+
     let buffer;
     if (mode === 'Byte') {
       buffer = ByteEncoder.encode(text, selectedVersion);
@@ -1463,7 +1476,20 @@ class Encoder {
       throw new Error(`Invalid ECC level: ${eccLevel}`);
     }
 
-    const { dataCodewords: dataPerBlock, eccCodewords: eccPerBlock, blocks } = blockInfo;
+    const {
+      dataCodewords: dataPerBlock,
+      eccCodewords: eccPerBlock,
+      blocks,
+    } = blockInfo;
+
+    const expectedLength = dataPerBlock * blocks;
+    if (dataCodewords.length !== expectedLength) {
+      const msg =
+        `Data codewords length ${dataCodewords.length} does not match ` +
+        `expected length ${expectedLength} for ${blocks} blocks of ` +
+        `${dataPerBlock} codewords each`;
+      throw new Error(msg);
+    }
 
     const dataBlocks = [];
     let dataIndex = 0;
@@ -1477,9 +1503,9 @@ class Encoder {
       dataIndex += dataPerBlock;
     }
 
-    const eccBlocks = dataBlocks.map((blockData) => {
-      return ReedSolomon.encode(blockData, eccPerBlock);
-    });
+    const eccBlocks = dataBlocks.map((blockData) =>
+      ReedSolomon.encode(blockData, eccPerBlock),
+    );
 
     const interleavedData = [];
     for (let dataIndex = 0; dataIndex < dataPerBlock; dataIndex++) {
