@@ -1,0 +1,49 @@
+{
+  "name": "metaqr",
+  "version": "1.0.0",
+  "description": "MetaQR - QR code generator",
+  "keywords": [
+    "metaqr"
+  ],
+  "homepage": "https://github.com/metarhia/metaqr#readme",
+  "bugs": {
+    "url": "https://github.com/metarhia/metaqr/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/metarhia/metaqr.git"
+  },
+  "files": [
+    "lib",
+    "types.d.ts",
+    "main.js",
+    "metaqr.mjs",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "Viktor Kushnir <mustbefail@gmail.com>",
+  "type": "commonjs",
+  "types": "types.d.ts",
+  "main": "main.js",
+  "exports": {
+    ".": {
+      "import": "./metaqr.mjs",
+      "require": "./main.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/unit-tests.js",
+    "lint": "tsc --noEmit && eslint . --fix",
+    "prettier": "prettier --write .",
+    "build": "metarhia-build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "eslint": "^9.39.2",
+    "eslint-config-metarhia": "^9.1.5",
+    "metarhia-build": "^0.0.1",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3"
+  }
+}

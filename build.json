@@ -1,0 +1,24 @@
+{
+  "order": [
+    "spec.js",
+    "utils.js",
+    "matrix/data.js",
+    "matrix/format.js",
+    "matrix/mask.js",
+    "matrix/patterns.js",
+    "matrix/QrMatrix.js",
+    "matrix/render.js",
+    "matrix/index.js",
+    "encoder/BitBuffer.js",
+    "encoder/QrEncoder.js",
+    "encoder/Byte.js",
+    "encoder/Alphanumeric.js",
+    "encoder/Numeric.js",
+    "encoder/utils.js",
+    "encoder/Segmenter.js",
+    "Encoded.js",
+    "galois.js",
+    "reedsolomon.js",
+    "index.js"
+  ]
+}
